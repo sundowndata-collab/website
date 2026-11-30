@@ -167,6 +167,7 @@
       "@id": "https://www.sundownsafari.com/#organization",
       "name": "Sundown Safaris",
       "legalName": "Sundown Capital Limited",
+      "founder": {"@type": "Person", "name": "Baraka Arome", "jobTitle": "Founder"},
       "url": "https://www.sundownsafari.com/",
       "description": "Sundown Safaris runs private Kenya safaris from Nairobi. Your own Land Cruiser and guide, at your own pace. Rated 4.9 on Google, from $1,700 per person.",
       "image": "https://www.sundownsafari.com/images/og-sundown.jpg",
@@ -1487,6 +1488,15 @@ section#about-us-summary.sds{background:#0B3A1D;padding:104px 0 0!important;colo
 .sds-close .sds-wrap{width:100%}
 .sds-close blockquote{max-width:620px;margin:0!important;padding:0!important;border:0!important;background:none!important;font-family:'Playfair Display',Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:clamp(24px,3vw,36px)!important;line-height:1.35!important;color:#fff!important}
 .sds-close blockquote::before{content:'';display:block;width:56px;height:3px;background:#C98A27;border-radius:3px;margin:0 0 26px}
+.sd-mb-email{margin:-6px auto 26px;color:rgba(255,255,255,.8);font-size:15px}.sd-mb-email a{color:#E9B865;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.sds-founder{margin:56px 0 0;background:#F9F6F1;color:#292524;border-radius:20px;padding:36px 40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.sds-founder-mark{width:76px;height:76px;border-radius:50%;background:#0B3A1D;color:#E9B865;display:flex;align-items:center;justify-content:center;font:800 30px/1 'Playfair Display',Georgia,serif}
+.sds-founder .sds-label{color:#C98A27;margin:0 0 10px}
+.sds-founder h3{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:#0B3A1D;margin:0 0 14px}
+.sds-founder p{margin:0 0 12px;font-size:16.5px;line-height:1.7;color:#44403c}
+.sds-founder a{color:#0B3A1D;font-weight:800}
+.sds-founder-sign{margin:18px 0 0!important;font:800 12px/1.4 'Inter',sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#C98A27!important}
+@media (max-width:640px){.sds-founder{grid-template-columns:1fr;padding:26px 22px;gap:16px;margin-top:40px}.sds-founder-mark{width:60px;height:60px;font-size:24px}}
 .sds-sign{margin:22px 0 0;color:#E9B865;font:800 12px/1.4 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .sds-close .sd-creds{justify-content:flex-start;margin:28px 0 0}
 .sds-cta{display:inline-flex;align-items:center;gap:10px;margin:30px 0 0;background:#C98A27;color:#0d1f16;font:800 15px/1 'Inter',sans-serif;padding:17px 28px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(201,138,39,.35);transition:transform .15s,background .2s}
@@ -1581,13 +1591,25 @@ section#about-us-summary.sds{background:#0B3A1D;padding:104px 0 0!important;colo
     <div><b>9</b><span>Private journeys</span></div>
     <div><b>4.9</b><span>Rating on Google</span></div>
   </div>
+
+  <div class="sds-founder" id="founder">
+    <div class="sds-founder-mark" aria-hidden="true">B</div>
+    <div>
+      <span class="sds-label">Who you are dealing with</span>
+      <h3>Hi, I am Baraka, and I run Sundown</h3>
+      <p>I live in Nairobi and I started Sundown to run the kind of safari I would book for my own family: your own vehicle, your own guide, and nobody rushing you away from a sighting.</p>
+      <p>We are a small company on purpose. When you get in touch, your message comes to me and our team here in Nairobi, not to a call centre, and the person who plans your trip is the person you can call while you are on it.</p>
+      <p>If you would rather write to a person than fill in a form, email me at <a href="mailto:bookings@sundownsafari.com">bookings@sundownsafari.com</a> or message me on WhatsApp at <a href="https://wa.me/254724491210" target="_blank" rel="noopener">+254 724 491 210</a>.</p>
+      <p class="sds-founder-sign">Baraka Arome, Founder, Sundown Safaris</p>
+    </div>
+  </div>
 </div>
 
 <div class="sds-close">
   <picture style="display:contents"><source type="image/webp" srcset="/images/trip-sundowner-1600.webp" sizes="100vw"><img src="/images/trip-sundowner-1600.jpg" sizes="100vw" alt="" width="1600" height="842" loading="lazy" decoding="async" style="object-position:72% 50%"></picture>
   <div class="sds-wrap">
     <blockquote class="sd-quote">We talk about what happens between you and the person sitting next to you in the jeep. That is the safari we are here to build.</blockquote>
-    <p class="sds-sign">The Sundown Safaris team, Nairobi</p>
+    <p class="sds-sign">Baraka Arome and the Sundown team, Nairobi</p>
     <ul class="sd-creds">
       <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Registered company</li>
       <li><i class="fa-solid fa-paw" aria-hidden="true"></i>KWS compliant</li>
@@ -1730,6 +1752,7 @@ if(typeof gtag!=='undefined')gtag('event','field_gallery_more');});})();
                     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Nothing to pay to ask</li>
                     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Price held for 30 days</li>
                 </ul>
+                <p class="sd-mb-email">Prefer to write to a person? Email Baraka at <a href="mailto:bookings@sundownsafari.com">bookings@sundownsafari.com</a></p>
 
                 <!-- SUCCESS MESSAGE -->
                 <div id="form-success" class="hidden bg-brand-green border border-brand-accentGold rounded-2xl p-10 max-w-2xl mx-auto mb-8 text-center">

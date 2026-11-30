@@ -2,6 +2,16 @@
 
 A plain record of what changed on sundownsafari.com, why it changed, and how to check it. Newest work first.
 
+# 30 November 2026
+
+## A named founder and an email beside the form
+
+**Why.** A buyer about to pay half of a private safari up front wants to know who they are sending money to. The site was signed only by the Sundown team, and the email address sat in the footer alone.
+
+**What changed.** A founder note from Baraka now closes the Our story section, with his email and WhatsApp. The closing quote is signed Baraka Arome and the Sundown team, Nairobi. A line under the trust badges above the enquiry form reads Prefer to write to a person? Email Baraka at bookings@sundownsafari.com. The homepage structured data now names Baraka Arome as founder, so Google and AI assistants can connect a person to the company.
+
+**Still to add.** A real photo of Baraka in place of the B monogram.
+
 # 27 November 2026
 
 ## Safari Matcher on the homepage
