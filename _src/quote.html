@@ -240,6 +240,35 @@ body.team .owner-only{display:none!important}
 .filters select,.filters input{width:auto;min-height:40px}
 .pc-ok{color:#14532D;font-weight:800}.pc-low{color:#b45309;font-weight:800}.pc-bad{color:#b42318;font-weight:800}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 20px 30px}
+/* dashboard polish */
+#dashView .dbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(11,58,29,.08)}
+#dashView .dbar small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#dashView .dbar b{font-size:15px;color:var(--g)}
+.pseg{display:flex;gap:4px;background:var(--sand);padding:4px;border-radius:999px}
+.pseg button{border:0;background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;color:var(--g);cursor:pointer;white-space:nowrap}
+.pseg button.on{background:var(--g);color:#fff;box-shadow:0 4px 12px rgba(11,58,29,.22)}
+#dashView .lk{gap:12px;margin-bottom:16px}
+#dashView .lk div{display:flex;flex-direction:column;min-width:0;padding:16px 18px}
+#dashView .lk small,#dashView .lk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dashView .lk b{font-size:clamp(20px,1.85vw,26px);line-height:1.15;margin:6px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#dashView .lk.four{margin:0 0 16px}#dashView .lk.four div{padding:14px 16px}#dashView .lk.four b{font-size:20px}
+#dashView .dgrid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}
+#dashView .dgrid>div>.card:last-child{margin-bottom:0}
+#dashView .card{padding:22px;margin-bottom:16px}
+#dashView .step{margin-bottom:18px}
+#dashSide{position:sticky;top:84px;margin-bottom:0}
+#dashView .lt{font-variant-numeric:tabular-nums}
+#dashView #srcTable{min-width:660px}#dashView #srcTable td:first-child{white-space:nowrap}
+#dashView #srcTable tr.tot td{font-weight:800;color:var(--g);border-top:2px solid var(--line);border-bottom:0;background:var(--sand)}
+#dashView .spform{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,150px);align-items:start;gap:12px}#dashView .spform>.acts{align-self:end}#dashView .spform input,#dashView .spform select{height:46px;min-height:46px}#dashView .spform .btn{height:46px}#dashView .per .px b{white-space:nowrap}
+#dashView .spform .btn{width:100%;min-height:44px}
+#dashView .g-top{flex-wrap:wrap}
+.gstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.gstats div{background:var(--sand);border-radius:12px;padding:10px 12px}.gstats small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.gstats b{font-size:16px;color:var(--g);font-variant-numeric:tabular-nums}
+#dashView .trend{gap:8px}#dashView .tc2 .bars i{width:clamp(10px,2vw,20px)}#dashView .tc2 span{font-variant-numeric:tabular-nums}
+#dashView .ms{margin-bottom:4px}#dashView .ms b{font-variant-numeric:tabular-nums}
+@media(max-width:980px){#dashView .dgrid{grid-template-columns:minmax(0,1fr)}#dashSide{position:static;margin-bottom:16px}}
+@media(max-width:640px){#dashView .dbar{padding:12px;flex-direction:column;align-items:stretch}#dashView .pseg button{flex:1;padding:9px 6px;font-size:12px}#dashView .card{padding:18px}#dashView .spform{grid-template-columns:1fr 1fr}#dashView .spform .acts{grid-column:auto}#dashView .tc2 span{font-size:10px;white-space:nowrap}#dashView .lk b{font-size:20px}.gstats{grid-template-columns:1fr 1fr}.gstats div:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -477,7 +506,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:10px 20px 30p
  <div class="card"><div class="step"><span class="num">&#8776;</span><div><h2>Cash for the next 9 weeks</h2><p>Expected money in and out, week by week, from your bookings</p></div></div><div class="tblwrap"><table class="lt" id="cashTable"></table></div></div>
 </section>
 <section class="logwrap owner-only" id="dashView" hidden>
- <div class="filters"><select id="dPeriod" aria-label="Period"><option value="week">This week</option><option value="month" selected>This month</option><option value="last">Last month</option><option value="year">This year</option></select></div>
+ <div class="dbar"><div><small>Showing</small><b id="dRange">This month</b></div><div class="pseg" role="tablist" aria-label="Period"><button type="button" data-p="week">This week</button><button type="button" data-p="month" class="on">This month</button><button type="button" data-p="last">Last month</button><button type="button" data-p="year">This year</button></div><select id="dPeriod" aria-label="Period" hidden><option value="week">This week</option><option value="month" selected>This month</option><option value="last">Last month</option><option value="year">This year</option></select></div>
  <div class="lk six" id="dashKpis"></div>
  <div class="dgrid">
   <div>
@@ -1341,6 +1370,7 @@ function periodRange(p){var t=TODAY(),d=new Date(t+'T00:00:00Z');
 function inR(iso,r){var x=(iso||'').slice(0,10);return x&&x>=r[0]&&x<=r[1]}
 function renderDash(){
  var p=$('dPeriod').value,r=periodRange(p),fx=num('fx')||129.5;
+ $('dRange').textContent=(r[0]===r[1]?shortDate(r[0]):shortDate(r[0])+' to '+shortDate(r[1]))+' '+r[1].slice(0,4);document.querySelectorAll('.pseg button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});
  var leads=LEADS.filter(function(l){return inR(l.inAt,r)}),quotes=LOGQ.filter(function(q){return inR(q.createdAt,r)}),won=LOGQ.filter(function(q){return WON.indexOf(q.status)>=0&&inR(wonAt(q),r)});
  var rep=leads.filter(function(l){return l.repliedAt}).map(function(l){return hrs(l.inAt,l.repliedAt)}),avg=rep.length?rep.reduce(function(a,b){return a+b},0)/rep.length:null;
  var rev=won.reduce(function(a,q){return a+(q.totPrice||0)},0),pro=won.reduce(function(a,q){return a+(q.profit||0)},0);
@@ -1349,7 +1379,7 @@ function renderDash(){
  // goal: USD 10,000 revenue a month
  var mr=periodRange('month'),mrev=LOGQ.filter(function(q){return WON.indexOf(q.status)>=0&&inR(wonAt(q),mr)}).reduce(function(a,q){return a+(q.totPrice||0)},0)/fx,pct=Math.min(100,mrev/10000*100);
  var dim=new Date(Date.UTC(+TODAY().slice(0,4),+TODAY().slice(5,7),0)).getUTCDate(),day=+TODAY().slice(8,10),pace=day?mrev/day*dim:0;
- $('goal').innerHTML='<div class="g-top"><b>'+usd(mrev)+'</b><span>of USD 10,000 this month</span></div><div class="g-bar"><i style="width:'+pct+'%"></i><em style="left:'+Math.min(100,day/dim*100)+'%" title="Where you should be today"></em></div><p class="hint" style="margin:6px 0 0">'+(mrev>=10000?'Goal reached this month.':(pace>=10000?'You are on pace to pass the goal, ending near '+usd(pace)+'. ':'At this pace the month ends near '+usd(pace)+'. ')+'Still '+usd(Math.max(0,10000-mrev))+' to go, about '+Math.max(1,Math.ceil((10000-mrev)/2500))+' trip'+(Math.ceil((10000-mrev)/2500)>1?'s':'')+' at a typical USD 2,500.')+'</p>';
+ $('goal').innerHTML='<div class="g-top"><b>'+usd(mrev)+'</b><span>of USD 10,000 this month</span></div><div class="g-bar"><i style="width:'+pct+'%"></i><em style="left:'+Math.min(100,day/dim*100)+'%" title="Where you should be today"></em></div><p class="hint" style="margin:6px 0 0">'+(mrev>=10000?'Goal reached this month.':(pace>=10000?'You are on pace to pass the goal, ending near '+usd(pace)+'. ':'At this pace the month ends near '+usd(pace)+'. ')+'Still '+usd(Math.max(0,10000-mrev))+' to go, about '+Math.max(1,Math.ceil((10000-mrev)/2500))+' trip'+(Math.ceil((10000-mrev)/2500)>1?'s':'')+' at a typical USD 2,500.')+'</p><div class="gstats"><div><small>Target by today</small><b>'+usd(10000*day/dim)+'</b></div><div><small>Month pace</small><b>'+usd(pace)+'</b></div><div><small>Still to go</small><b>'+usd(Math.max(0,10000-mrev))+'</b></div></div>';
  // by source: which channels bring paying clients
  var src={};SOURCES.concat(['Not logged as a lead']).forEach(function(s){src[s]={l:0,q:0,b:0,rev:0}});
  leads.forEach(function(l){src[l.source||'Other'].l++});
@@ -1357,21 +1387,24 @@ function renderDash(){
  var sh='<tr><th>Source</th><th class="n">Leads</th><th class="n">Quotes</th><th class="n">Bookings</th><th class="n">Revenue</th><th class="n">Ad spend</th><th class="n">Per lead</th><th class="n">Per booking</th></tr>';
  Object.keys(src).forEach(function(k){var x=src[k],sp=['Meta ads','Google ads','TikTok'].indexOf(k)>=0?spendIn(r,k):0;if(x.l||x.q||x.b||sp)sh+='<tr><td><b>'+k+'</b></td><td class="n">'+x.l+'</td><td class="n">'+x.q+'</td><td class="n">'+x.b+'</td><td class="n">'+kes(x.rev)+'</td><td class="n">'+(sp?kes(sp):'')+'</td><td class="n">'+(sp&&x.l?kes(sp/x.l):'')+'</td><td class="n">'+(sp?(x.b?kes(sp/x.b):'<span class="wait">no bookings</span>'):'')+'</td></tr>'});
  var spT=spendIn(r),ldT=leads.length,bkT=won.length;
- $('spendKpis').innerHTML=[['Ad spend',kes(spT),p==='week'?'whole month counted':'this period'],['Cost per lead',spT&&ldT?kes(spT/ldT):'n/a',ldT+' leads'],['Cost per booking',spT&&bkT?kes(spT/bkT):'n/a',bkT+' bookings'],['Revenue per KES 1',spT?'KES '+(Math.round(rev/spT*10)/10):'n/a',spT&&pro?'profit covers ads '+(Math.round(pro/spT*10)/10)+' times':'log spend to see this']].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'}).join('');
+ var tq=Object.keys(src).reduce(function(a,k){return a+src[k].q},0);sh+='<tr class="tot"><td>Total</td><td class="n">'+ldT+'</td><td class="n">'+tq+'</td><td class="n">'+bkT+'</td><td class="n">'+kes(rev)+'</td><td class="n">'+(spT?kes(spT):'')+'</td><td class="n">'+(spT&&ldT?kes(spT/ldT):'')+'</td><td class="n">'+(spT&&bkT?kes(spT/bkT):'')+'</td></tr>';
+ $('spendKpis').innerHTML=[['Ad spend',kes(spT),p==='week'?'whole month counted':'this period'],['Per lead',spT&&ldT?kes(spT/ldT):'n/a',ldT+' leads'],['Per booking',spT&&bkT?kes(spT/bkT):'n/a',bkT+' bookings'],['Return on ads',spT?(Math.round(rev/spT*10)/10)+'x':'n/a',spT&&pro?'profit covers ads '+(Math.round(pro/spT*10)/10)+'x':'log spend to see this']].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'}).join('');
  renderSpend(r);
  $('srcTable').innerHTML=sh;
  // last six months
  var months=[],t=TODAY();for(var i=5;i>=0;i--){var d=new Date(Date.UTC(+t.slice(0,4),+t.slice(5,7)-1-i,1));months.push(d.toISOString().slice(0,7))}
  var mv=months.map(function(m){var w=LOGQ.filter(function(q){return WON.indexOf(q.status)>=0&&wonAt(q).slice(0,7)===m});return {m:m,rev:w.reduce(function(a,q){return a+(q.totPrice||0)},0),pro:w.reduce(function(a,q){return a+(q.profit||0)},0),n:w.length}});
  var mx=Math.max.apply(null,mv.map(function(x){return x.rev}).concat([1]));
- $('trend').innerHTML=mv.map(function(x){var d=new Date(x.m+'-01T00:00:00Z');return '<div class="tc2"><div class="bars"><i class="rv" style="height:'+(x.rev/mx*100)+'%" title="Revenue '+kes(x.rev)+'"></i><i class="pf" style="height:'+(x.pro/mx*100)+'%" title="Profit '+kes(x.pro)+'"></i></div><b>'+d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})+'</b><span>'+(x.rev?kes(x.rev):'')+'</span></div>'}).join('');
+ $('trend').innerHTML=mv.map(function(x){var d=new Date(x.m+'-01T00:00:00Z');return '<div class="tc2"><div class="bars"><i class="rv" style="height:'+(x.rev/mx*100)+'%" title="Revenue '+kes(x.rev)+'"></i><i class="pf" style="height:'+(x.pro/mx*100)+'%" title="Profit '+kes(x.pro)+'"></i></div><b>'+d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})+'</b><span>'+(x.rev?kshort(x.rev):'')+'</span></div>'}).join('');
  // money snapshot and trips
  var tdy=TODAY(),wonAll=LOGQ.filter(function(q){return WON.indexOf(q.status)>=0}),owed=wonAll.reduce(function(a,q){return a+Math.max(0,(q.totPrice||0)-(q.paid||0))},0),owe=0;wonAll.forEach(function(q){payLines(q).forEach(function(x){if(!x.paid)owe+=x.amt})});
  var soon=wonAll.filter(function(q){return q.checkin>=tdy&&q.checkin<=addDays(tdy,30)}).sort(function(a,b){return a.checkin.localeCompare(b.checkin)});
  var sact=SUPP.filter(function(x){return supFlags(x).length}).length;
- $('dashSide').innerHTML=(sact?'<p class="warn" style="margin:0 0 12px">'+sact+' supplier'+(sact===1?' needs':'s need')+' action. <button type="button" class="lnk" onclick="showView(\'sup\')">Open suppliers</button></p>':'')+'<div class="ms"><div><small>Clients owe you</small><b>'+kes(owed)+'</b></div><div><small>You owe suppliers</small><b>'+kes(owe)+'</b></div></div><div class="ey2">Trips in the next 30 days</div>'+(soon.length?'<ul class="per">'+soon.map(function(q){var ready=CHK.filter(function(k){return chkState(q,k[0])}).length;return '<li><div class="who"><b>'+esc((q.client&&q.client.name)||'')+'</b><span>'+esc(q.lodge)+'</span></div><div class="px"><b>'+shortDate(q.checkin)+'</b><span>'+ready+' of '+CHK.length+' ready</span></div></li>'}).join('')+'</ul>':'<p class="muted">No trips in the next 30 days.</p>');
+ $('dashSide').innerHTML='<div class="step"><span class="num">&#8644;</span><div><h2>Money and trips</h2><p>What is owed both ways and who travels next</p></div></div>'+(sact?'<p class="warn" style="margin:0 0 12px">'+sact+' supplier'+(sact===1?' needs':'s need')+' action. <button type="button" class="lnk" onclick="showView(\'sup\')">Open suppliers</button></p>':'')+'<div class="ms"><div><small>Clients owe you</small><b>'+kes(owed)+'</b></div><div><small>You owe suppliers</small><b>'+kes(owe)+'</b></div></div><div class="ey2">Trips in the next 30 days</div>'+(soon.length?'<ul class="per">'+soon.map(function(q){var ready=CHK.filter(function(k){return chkState(q,k[0])}).length;return '<li><div class="who"><b>'+esc((q.client&&q.client.name)||'')+'</b><span>'+esc(q.lodge)+'</span></div><div class="px"><b>'+shortDate(q.checkin)+'</b><span>'+ready+' of '+CHK.length+' ready</span></div></li>'}).join('')+'</ul>':'<p class="muted">No trips in the next 30 days.</p>');
 }
 $('dPeriod').addEventListener('change',renderDash);
+document.querySelectorAll('.pseg button').forEach(function(b){b.onclick=function(){$('dPeriod').value=b.dataset.p;renderDash()}});
+function kshort(v){return v>=1e6?'KES '+(Math.round(v/1e5)/10)+'M':'KES '+Math.round(v/1e3)+'k'}
 
 // ---------- SUPPLIERS ----------
 var SUPP=[],SPEND=[],SSTS=['To contact','Rates requested','Rates received','Contract to sign','Agreement needed','Signed','Declined'],STYPES=['Lodge or camp','Ground partner','Transport','Activity','Other'],CHANS=['Meta ads','Google ads','TikTok','Influencer','Other'];
